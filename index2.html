@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #00ff00;
+      font-family: Consolas, "Courier New", monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+    }
+    h1 {
+      border: 2px solid #00ff00;
+      padding: 15px 20px;
+      margin-bottom: 25px;
+    }
+    a {
+      color: #00ff00;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. REPLACE YOUR TITLE BELOW -->
+    <h1>TIME IS TICKING.</h1>
+
+    <!-- 2. REPLACE YOUR PARAGRAPH BELOW -->
+    <p>
+      This PC has been seized by the B-H09 group. Pay 100,000PHP of XRP crypto(equal to 1990 XRP) and deposit into this XRP address in a 24 hour deadline. ↓ <pre><code>r9cZA1mLK5R5Am25ArfXFmqgNwjZgnfk59</code></pre> If you fail to deliver the payment before the 24 hours given, all of your files will be sold.
+    </p>
+
+    <!-- 3. REPLACE YOUR LINK URL AND TEXT BELOW -->
+    <p><a href="https://www.coins.ph/en-ph">Use this exchange wallet to open the address.</a></p>
+
+  </div>
+
+  <div id="floating-24h-timer" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #000000;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 10px 18px;
+    z-index: 99999;
+  ">
+    24:00:00
+  </div>
+
+  <script>
+    (function() {
+      const DURATION = 24 * 60 * 60 * 1000;
+      const display = document.getElementById('floating-24h-timer');
+      const storageKey = 'site_24h_timer_end';
+
+      let endTime = localStorage.getItem(storageKey);
+      if (!endTime) {
+        endTime = Date.now() + DURATION;
+        localStorage.setItem(storageKey, endTime);
+      }
+
+      function tick() {
+        const left = endTime - Date.now();
+        if (left <= 0) {
+          display.textContent = "00:00:00";
+          clearInterval(timerLoop);
+          return;
+        }
+        const h = String(Math.floor(left / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((left % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((left % 60000) / 1000)).padStart(2, '0');
+        display.textContent = `${h}:${m}:${s}`;
+      }
+
+      tick();
+      const timerLoop = setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
